@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Name | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #111928;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #a7f3d0;
+            --radius: 16px;
+            --shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 100%);
+            color: var(--text);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: min(92%, 1100px);
+            margin: 0 auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(14px);
+            background: rgba(15, 23, 42, 0.72);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 0.03em;
+            color: #e0f2fe;
+        }
+
+        .links {
+            display: flex;
+            gap: 24px;
+            font-size: 0.95rem;
+        }
+
+        .links a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .links a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            min-height: calc(100vh - 80px);
+            display: grid;
+            align-items: center;
+            padding: 5rem 0 4rem;
+        }
+
+        .hero-inner {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            line-height: 1.1;
+        }
+
+        .hero p {
+            max-width: 680px;
+            color: var(--muted);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(120deg, var(--accent), var(--accent-2));
+            color: #0f172a;
+            border: none;
+            border-radius: 999px;
+            font-weight: 700;
+            padding: 0.85rem 1.4rem;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 12px 20px rgba(56, 189, 248, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 25px rgba(56, 189, 248, 0.42);
+        }
+
+        section {
+            padding: 3.5rem 0;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+
+        .section-intro {
+            margin-bottom: 1.6rem;
+            color: var(--muted);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .card small {
+            color: var(--muted);
+        }
+
+        .skill-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 0.8rem; }
+        .skill-list li { background: #112240; border: 1px solid rgba(148, 163, 184, 0.2); padding: 0.65rem 0.8rem; border-radius: 10px; color: #dbeafe; }
+
+        .about-grid {
+            display: grid;
+            gap: 1.2rem;
+            grid-template-columns: 1.4fr 1fr;
+            align-items: start;
+        }
+
+        .about-text p { margin-bottom: 0.9rem; }
+
+        .stats {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            background: #0f172a;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            padding: 0.8rem;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 130px;
+        }
+
+        .stat h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+        .stat span { color: var(--muted); }
+
+        .project-image {
+            border-radius: 12px;
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            margin-top: 0.85rem;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+        }
+
+        .contact {
+            display: grid;
+            gap: 1.2rem;
+            grid-template-columns: 1.2fr 1fr;
+        }
+
+        .contact-form {
+            background: var(--surface);
+            padding: 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            background: #0b1121;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: var(--text);
+            padding: 0.68rem 0.75rem;
+            margin-bottom: 0.85rem;
+            outline: none;
+        }
+
+        .contact-form textarea { resize: vertical; min-height: 130px; }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            border: 1px solid rgba(148, 163, 184, 0.32);
+            padding: 0.6rem 0.8rem;
+            border-radius: 10px;
+            color: #e2e8f0;
+            text-decoration: none;
+        }
+
+        footer {
+            padding: 1.5rem 0 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid, .contact { grid-template-columns: 1fr; }
+            .hero { padding: 4rem 0 3rem; }
+        }
+
+        @media (max-width: 640px) {
+            .links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a class="logo" href="#">EVE</a>
+                <div class="links">
+                    <a href="#about">About</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" id="home">
+            <div class="hero-inner">
+                <p style="color:#38bdf8; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Backend Developer,Data Analyst</p>
+                <h1>Hey, I’m <strong>EVE CAROLS</strong>. I build elegant digital experiences.</h1>
+                <P> </P><div style="display:flex;gap:12px; flex-wrap:wrap; margin-top:1rem;">
+                    <a class="btn" href="#projects">View Projects</a>
+                    <a class="btn" href="#contact">Work Together</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About me</h2>
+            <p class="section-intro">A passionate creator with experience in startups and product teams. </p>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>I’m currently  learning about Back-end development and data analysis I am open to freelancing, Let’s connect. </p>
+                </div>
+        </section>
+
+        <section id="projects">
+            <h2>Featured projects</h2>
+            <p class="section-intro">A selection of recent work showing design and implementation from idea to production.</p>
+            <div class="card-grid">
+                <article class="card">
+                    <h3>Smart Student Attendance</h3>
+                    <small>React, Node.js, Loveable</small>
+                    <p>Designed and built a real-time system that tracks student attendance  through QR Code scanning ,RFID Cards and flags the student ,lectures and parents incase of abnormal absenteeism and keep records of their attendance</p>
+                    <img class="project-image" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="Analytics dashboard screenshot" />
+                </article>
+                
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Core skills</h2>
+            <p class="section-intro">Technical and soft skills I use every day.</p>
+            <ol class="skill-list">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>NODE JS </li>
+                <li>ES6+</li>
+                <li>Nodejs</li>
+                <li>Netlify</li>
+                <li>MYSQL</li>
+                <li>MONGOBD</li>
+                <li>Agile collaboration</li>
+            </ol>
+        
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p class="section-intro">Let’s create something great together.</p>
+            <div class="contact">
+                <form class="contact-form" action="#" method="POST">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your name" required />
+
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Tell me about your project" required></textarea>
+
+                    <button class="btn" type="submit">Send message</button>
+                </form>
+                <div>
+                    <h3>Get in touch</h3>
+                    <p>Phone: +254704968647</p>
+                    <p>Email: ecarols048@gmail.com</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="https://www.linkedin.com/feed/">LinkedIn</a>
+                        <a href="#" aria-label="https://github.com/dashboard">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Eve. Built with HTML, CSS, and passion.</p>
+    </footer>
+</body>
+</html>
